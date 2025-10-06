@@ -1,0 +1,59 @@
+{% extends "/layouts/base.twig" %}
+
+{% block style %}
+	<link rel="stylesheet" href="/assets/css/registerBoss.css">
+{% endblock %}
+
+{% block main %}
+	<section id="registerboss">
+		<h2>Inscription</h2>
+		<div class="register-container">
+			<form action="/registerBoss" method="POST" enctype="multipart/form-data">
+				<div>
+					<label for="siret">Siret de l entreprise :
+					</label>
+					<input type="text" id="siret" name="siret">
+					{% if duplicateSiret %}
+						<p>{{ duplicateSiret }}</p>
+					{% endif %}
+					{% if errors.siret %}
+						<p>{{ errors.siret }}</p>
+					{% endif %}
+
+				</div>
+				<div>
+					<label for="firstName">Nom :
+					</label>
+					<input type="text" id="firstName" name="firstName">
+					{% if errors.lastName %}
+						<p>{{errors.lastName}}</p>
+					{% endif %}
+				</div>
+				<div>
+					<label for="backgroundImage" class="custom-file-upload">Image de votre entreprise</label>
+					<input type="file" id="backgroundImage" name="backgroundImage">
+				</div>
+
+				<div>
+					<label for="password">Votre mot de passe :
+					</label>
+					<input type="password" id="password" name="password">
+					{% if errors.password %}
+						<p>{{errors.password}}</p>
+					{% endif %}
+				</div>
+				<div>
+					<label for="confirm">Confirmez le mot de passe :
+					</label>
+					<input type="password" id="confirm" name="confirm">
+					{% if confirmError %}
+						<p>{{confirmError}}</p>
+					{% endif %}
+				</div>
+				<div class="form-actions">
+					<button>Envoyer</button>
+				</div>
+			</form>
+		</div>
+	</section>
+{% endblock %}
